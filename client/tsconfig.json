@@ -1,0 +1,15 @@
+{
+  // The client code runs in the browser as an ES module (the server code is CommonJS, see ../tsconfig.json).
+  // Build: tsc -p client (part of `npm run build`); it writes the .js next to the .ts.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "skipLibCheck": true,
+    "sourceMap": false,
+    "types": []
+  },
+  "include": ["./*.ts"]
+}

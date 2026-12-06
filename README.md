@@ -16,12 +16,23 @@ Also see extension documentation at https://github.com/bpatrik/pigallery2/tree/m
 
 ------------------------------------------------------------------------
 
-This sample extension adds the following and more: 
+## Where to find what
 
-Four new buttons to the top left of the photo:
- * Great photo if the photo has 4+ stars
- * edit button for editing a photo
- * delete button for deleting a photo (only from db)
- * Add photo to an album
+Start with `server.ts`: it lists every feature in a few lines. Each feature is in its own file, so you can read (or copy) one without the others.
+
+| File | What it shows |
+|------|---------------|
+| `server.ts` | The entry point: `init` adds the features, `cleanUp` runs before the extension is unloaded |
+| `config.ts` | The settings of the extension (they show up on the admin page) |
+| `features/sample-route.ts` | Your own DB table and REST endpoint (`GET /sample`) |
+| `features/caption-prefix.ts` | Events: changes the caption of every photo while it is indexed |
+| `features/delete-button.ts` | A button on every photo with a popup form the app builds: deletes the photo from the DB (only from the DB) |
+| `features/edit-buttons.ts` | Buttons that edit the photo / video metadata with the app's built-in fields |
+| `features/great-photo-badge.ts` | A not clickable badge on photos with 4+ stars |
+| `features/albums.ts` | An 'Add to album' button with its own popup: pick one of the albums, the last used one, or create a new one. Deleting the album on the Albums page removes its keyword from the photos again (an event). Read the note at the top on keeping the albums across reindexing and DB rebuilds |
+| `client/album-picker.ts` | That popup: a custom element that runs in the browser (built with its own `client/tsconfig.json`) |
+| `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
+
+The buttons on the photos:
 
 ![Added buttons](buttons.png)
