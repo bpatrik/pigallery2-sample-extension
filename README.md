@@ -30,7 +30,7 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `features/edit-buttons.ts` | Buttons that edit the photo / video metadata with the app's built-in fields |
 | `features/great-photo-badge.ts` | A not clickable badge on photos with 4+ stars |
 | `features/albums.ts` | An 'Add to album' button with its own popup: pick one of the albums, the last used one, or create a new one. Deleting the album on the Albums page removes its keyword from the photos again (an event). Read the note at the top on keeping the albums across reindexing and DB rebuilds |
-| `client/album-picker.ts` | That popup: a custom element that runs in the browser (built with its own `client/tsconfig.json`) |
+| `client/album-picker.ts` | That popup: a client element (a plain class, no framework) that runs in the browser (built with its own `client/tsconfig.json`) |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
 
 The buttons on the photos:

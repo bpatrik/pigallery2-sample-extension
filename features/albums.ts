@@ -1,5 +1,5 @@
 /**
- * Example: an 'Add to album' button with its own popup, written as a custom element (client/album-picker.ts).
+ * Example: an 'Add to album' button with its own popup, written as a client element (client/album-picker.ts).
  *
  * How it works:
  * - An album of this extension is a keyword on the photos (e.g. `pg-album:summer`) and a saved search for that keyword.
@@ -48,9 +48,9 @@ const isAlbumQuery = (query: unknown): query is TextSearch => {
 };
 
 export const addAlbums = (extension: IExtensionObject<TestConfig>): void => {
-  // 1. The popup: the browser loads this file the first time the popup opens.
+  // 1. The popup: the browser loads this file the first time the popup opens, and creates a new popup for every click.
   // Only the files the extension declares are served, and only to logged-in users (User and above by default).
-  extension.ui.addClientModule('client/album-picker.js');
+  const albumPicker = extension.ui.addClientElement('client/album-picker.js');
 
   // 2. The albums the popup lists: the saved searches for exactly one album keyword, that the user may see.
   extension.RESTApi.get.jsonResponse(['/albums'], UserRoles.User, async ({session}) =>
@@ -59,7 +59,7 @@ export const addAlbums = (extension: IExtensionObject<TestConfig>): void => {
       .map(a => a.name)
       .sort((a, b) => a.localeCompare(b)));
 
-  // 3. The button. Its popup is the custom element instead of a form.
+  // 3. The button. Its popup is the client element instead of a form.
   extension.ui.addAction({
     id: 'add-to-album',
     label: 'Add to album',
@@ -71,7 +71,7 @@ export const addAlbums = (extension: IExtensionObject<TestConfig>): void => {
     placements: ['mediaTile'],
     when: {minRole: UserRoles.User}, // the default for clickable actions: guests / sharings should not add photos to albums
     action: {
-      element: 'sample-album-picker', // the tag that client/album-picker.ts defines
+      element: albumPicker, // what addClientElement returned
       after: 'reloadContent', // render newly added tag on the photos
       // `data` is what the element submits; it comes from the browser, so check it
       handler: async ({media, data, repository}: MediaActionArgs<AddToAlbumData>) => {
