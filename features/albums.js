@@ -54,7 +54,7 @@ const addAlbums = (extension) => {
             items: '<rect x="64" y="176" width="384" height="256" rx="28.87" ry="28.87" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="32"/><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="32" d="M144 80h224M112 128h288"/>'
         },
         target: 'media',
-        placements: ['mediaTile'],
+        placements: { mediaTile: {}, lightbox: {} }, // on the tiles, and in the lightbox's top bar (in its menu on a phone)
         when: { minRole: UserDTO_1.UserRoles.User }, // the default for clickable actions: guests / sharings should not add photos to albums
         action: {
             element: albumPicker, // what addClientElement returned

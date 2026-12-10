@@ -67,7 +67,7 @@ const addEditButtons = (extension) => {
         label: 'Edit photo metadata',
         svgIcon: editIcon,
         target: 'media',
-        placements: ['mediaTile'],
+        placements: { mediaTile: {}, infoPanel: {} }, // on the tiles, and in the lightbox's info panel
         when: { media: 'photo' },
         action: {
             form: {
@@ -85,7 +85,7 @@ const addEditButtons = (extension) => {
         label: 'Edit video metadata',
         svgIcon: editIcon,
         target: 'media',
-        placements: ['mediaTile'],
+        placements: { mediaTile: {}, infoPanel: {} }, // on the tiles, and in the lightbox's info panel
         when: { media: 'video' },
         action: {
             form: {

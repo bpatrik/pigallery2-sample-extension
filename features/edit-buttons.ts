@@ -73,7 +73,7 @@ export const addEditButtons = (extension: IExtensionObject<TestConfig>): void =>
     label: 'Edit photo metadata',
     svgIcon: editIcon,
     target: 'media',
-    placements: ['mediaTile'],
+    placements: {mediaTile: {}, infoPanel: {}}, // on the tiles, and in the lightbox's info panel
     when: {media: 'photo'},
     action: {
       form: {
@@ -92,7 +92,7 @@ export const addEditButtons = (extension: IExtensionObject<TestConfig>): void =>
     label: 'Edit video metadata',
     svgIcon: editIcon,
     target: 'media',
-    placements: ['mediaTile'],
+    placements: {mediaTile: {}, infoPanel: {}}, // on the tiles, and in the lightbox's info panel
     when: {media: 'video'},
     action: {
       form: {
