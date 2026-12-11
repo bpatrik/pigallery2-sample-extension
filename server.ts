@@ -19,6 +19,7 @@ import {addAlbums} from './features/albums';
 import {addFolderStats} from './features/folder-stats';
 import {addColorPalette} from './features/color-palette';
 import {addTaken} from './features/taken';
+import {addVideoPreview} from './features/video-preview';
 import {addSampleMessenger} from './features/sample-messenger';
 
 
@@ -41,6 +42,7 @@ export const init = async (extension: IExtensionObject<TestConfig>): Promise<voi
   addFolderStats(extension);        // a section above the photos: a few numbers about the photos of the folder
   addColorPalette(extension);       // a section in the lightbox's info panel: the main colours of the photo
   addTaken(extension);              // a section in the lightbox, under the caption: how long ago the photo was taken
+  addVideoPreview(extension);       // a section on the tiles of the grid: a video plays on its tile while the mouse is over it
 
   addSampleMessenger(extension);    // a messenger for the Top Pick job
 };

@@ -18,6 +18,7 @@ const albums_1 = require("./features/albums");
 const folder_stats_1 = require("./features/folder-stats");
 const color_palette_1 = require("./features/color-palette");
 const taken_1 = require("./features/taken");
+const video_preview_1 = require("./features/video-preview");
 const sample_messenger_1 = require("./features/sample-messenger");
 const init = async (extension) => {
     extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
@@ -35,6 +36,7 @@ const init = async (extension) => {
     (0, folder_stats_1.addFolderStats)(extension); // a section above the photos: a few numbers about the photos of the folder
     (0, color_palette_1.addColorPalette)(extension); // a section in the lightbox's info panel: the main colours of the photo
     (0, taken_1.addTaken)(extension); // a section in the lightbox, under the caption: how long ago the photo was taken
+    (0, video_preview_1.addVideoPreview)(extension); // a section on the tiles of the grid: a video plays on its tile while the mouse is over it
     (0, sample_messenger_1.addSampleMessenger)(extension); // a messenger for the Top Pick job
 };
 exports.init = init;

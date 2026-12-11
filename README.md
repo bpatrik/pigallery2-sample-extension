@@ -37,6 +37,8 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `client/color-palette.ts` | That section's element: it reads the main colours of the photo from its thumbnail in a canvas (in the browser), shows them, and copies a colour's code on a click. `onChange` reads them for every photo; the app waits for one to finish before the next |
 | `features/taken.ts` | A section in the full-size view, under the caption at the bottom left |
 | `client/taken.ts` | That section's element: one line, e.g. "Taken 11 years ago, on a Saturday morning", from the date of the photo or video. `onChange` updates it on next and previous |
+| `features/video-preview.ts` | A section on the tiles of the grid: while the mouse is over a video's tile, the video plays on it, muted. Its own media route serves the file (the app checks that the user may see the video). Only formats the browser can play (e.g. mp4); a phone has no hover, so it shows nothing there |
+| `client/video-preview.ts` | That section's element: a layer over the whole tile that the app creates when the mouse enters the tile and removes when it leaves. It starts the video after a short delay (a mouse passing by loads nothing) and stops the timer and the download in `onDestroy`. A click goes through it and opens the video |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
 
 The buttons on the photos:
