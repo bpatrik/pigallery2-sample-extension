@@ -39,6 +39,8 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `client/taken.ts` | That section's element: one line, e.g. "Taken 11 years ago, on a Saturday morning", from the date of the photo or video. `onChange` updates it on next and previous |
 | `features/video-preview.ts` | A section on the tiles of the grid: while the mouse is over a video's tile, the video plays on it, muted. Its own media route serves the file (the app checks that the user may see the video). Only formats the browser can play (e.g. mp4); a phone has no hover, so it shows nothing there |
 | `client/video-preview.ts` | That section's element: a layer over the whole tile that the app creates when the mouse enters the tile and removes when it leaves. It starts the video after a short delay (a mouse passing by loads nothing) and stops the timer and the download in `onDestroy`. A click goes through it and opens the video |
+| `features/low-quality.ts` | A section in the place of the media: on the tiles of the grid, photos with 0 or 1 star (or no rating) show in gray with a 'Low quality' banner, all the time. The app doesn't load its own thumbnail for them |
+| `client/low-quality.ts` | That section's element: it fills the tile with the photo's thumbnail in gray and puts the banner over it. For a photo with 2+ stars it gives up right away, and the app shows the tile as usual (`when.metadata` can't count a missing rating as 0). If the thumbnail can't be loaded, it gives up (`environment.giveUp()`) and the app shows the tile as usual |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
 
 The buttons on the photos:
