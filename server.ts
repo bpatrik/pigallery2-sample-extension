@@ -1,6 +1,6 @@
 // The entry point of the extension: the app calls init() when it starts (or reloads the extensions) and cleanUp() before it unloads them.
 // Each feature lives in its own file in features/, so you can read (or copy) one without the others.
-// The configuration of the extension is in config.ts, the browser code of the album popup in client/.
+// The configuration of the extension is in config.ts, the browser code (the album popup, the sections) in client/.
 
 // Including dev-kit interfaces. It is not necessary, it only helps development with types.
 // You need to prefix packages of the extension with ./node_modules
@@ -16,6 +16,9 @@ import {addDeleteButton} from './features/delete-button';
 import {addEditButtons} from './features/edit-buttons';
 import {addGreatPhotoBadge} from './features/great-photo-badge';
 import {addAlbums} from './features/albums';
+import {addFolderStats} from './features/folder-stats';
+import {addColorPalette} from './features/color-palette';
+import {addTaken} from './features/taken';
 import {addSampleMessenger} from './features/sample-messenger';
 
 
@@ -33,6 +36,11 @@ export const init = async (extension: IExtensionObject<TestConfig>): Promise<voi
   addEditButtons(extension);        // buttons with the built-in metadata fields: edit photo / video metadata
   addGreatPhotoBadge(extension);    // not clickable badge on photos with 4+ stars
   addAlbums(extension);             // button with its own popup (a custom element): adds the photo to an album
+
+  // Your own elements in fixed places of the app
+  addFolderStats(extension);        // a section above the photos: a few numbers about the photos of the folder
+  addColorPalette(extension);       // a section in the lightbox's info panel: the main colours of the photo
+  addTaken(extension);              // a section in the lightbox, under the caption: how long ago the photo was taken
 
   addSampleMessenger(extension);    // a messenger for the Top Pick job
 };

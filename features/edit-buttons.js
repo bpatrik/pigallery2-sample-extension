@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.addEditButtons = void 0;
+// Example: buttons that edit the metadata, with the app's built-in metadata fields in the popup.
+const pigallery2_extension_kit_1 = require("../node_modules/pigallery2-extension-kit");
 const editIcon = {
     viewBox: '0 0 512 512',
     items: '<path d="M352.9 21.2L308 66.1 445.9 204 490.8 159.1C504.4 145.6 512 127.2 512 108s-7.6-37.6-21.2-51.1L455.1 21.2C441.6 7.6 423.2 0 404 0s-37.6 7.6-51.1 21.2zM274.1 100L58.9 315.1c-10.7 10.7-18.5 24.1-22.6 38.7L.9 481.6c-2.3 8.3 0 17.3 6.2 23.4s15.1 8.5 23.4 6.2l127.8-35.5c14.6-4.1 27.9-11.8 38.7-22.6L412 237.9 274.1 100z"/>'
@@ -8,6 +10,7 @@ const editIcon = {
 /**
  * Photos and videos have different metadata, so there are two buttons:
  * `when.media` picks the one that fits, and each popup only shows its own fields.
+ * A third one edits only the keywords: in the info panel it sits right below them.
  */
 const addEditButtons = (extension) => {
     // Saves the fields of the form (the ones the popup showed). They keep their types (objects, lists, numbers),
@@ -78,6 +81,32 @@ const addEditButtons = (extension) => {
             },
             after: 'reloadContent',
             handler: saveMetadata
+        }
+    });
+    extension.ui.addAction({
+        id: 'edit-keywords',
+        label: 'Edit keywords',
+        svgIcon: editIcon,
+        target: 'media',
+        // in the lightbox's info panel, right after its keywords row
+        // (a media without keywords has no such row: the button then shows after the closest row above it)
+        placements: { infoPanel: { after: 'keywords' } },
+        action: {
+            form: {
+                header: 'Editing keywords',
+                submitLabel: 'Save',
+                fields: ['keywords']
+            },
+            after: 'reloadContent',
+            handler: async ({ media, data, repository }) => {
+                const keywords = data.fields?.keywords;
+                // it comes from the browser: check it
+                if (!Array.isArray(keywords) || !keywords.every(k => typeof k === 'string')) {
+                    throw new pigallery2_extension_kit_1.ExtensionError(400, 'The keywords must be a list of texts');
+                }
+                media.metadata.keywords = [...new Set(keywords.map(k => k.trim()).filter(k => k !== ''))];
+                await repository.save(media);
+            }
         }
     });
     extension.ui.addAction({

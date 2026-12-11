@@ -1,5 +1,5 @@
 // Example: buttons that edit the metadata, with the app's built-in metadata fields in the popup.
-import {IExtensionObject, MediaActionArgs, UIFormData} from '../node_modules/pigallery2-extension-kit';
+import {ExtensionError, IExtensionObject, MediaActionArgs, UIFormData} from '../node_modules/pigallery2-extension-kit';
 import {MediaMetadataEntity} from '../node_modules/pigallery2-extension-kit/lib/backend/model/database/enitites/MediaEntity';
 import {VideoMetadataEntity} from '../node_modules/pigallery2-extension-kit/lib/backend/model/database/enitites/VideoEntity';
 import {TestConfig} from '../config';
@@ -12,6 +12,7 @@ const editIcon = {
 /**
  * Photos and videos have different metadata, so there are two buttons:
  * `when.media` picks the one that fits, and each popup only shows its own fields.
+ * A third one edits only the keywords: in the info panel it sits right below them.
  */
 export const addEditButtons = (extension: IExtensionObject<TestConfig>): void => {
   // Saves the fields of the form (the ones the popup showed). They keep their types (objects, lists, numbers),
@@ -84,6 +85,33 @@ export const addEditButtons = (extension: IExtensionObject<TestConfig>): void =>
       },
       after: 'reloadContent',
       handler: saveMetadata
+    }
+  });
+
+  extension.ui.addAction({
+    id: 'edit-keywords',
+    label: 'Edit keywords',
+    svgIcon: editIcon,
+    target: 'media',
+    // in the lightbox's info panel, right after its keywords row
+    // (a media without keywords has no such row: the button then shows after the closest row above it)
+    placements: {infoPanel: {after: 'keywords'}},
+    action: {
+      form: {
+        header: 'Editing keywords',
+        submitLabel: 'Save',
+        fields: ['keywords']
+      },
+      after: 'reloadContent',
+      handler: async ({media, data, repository}: MediaActionArgs<UIFormData>) => {
+        const keywords = data.fields?.keywords;
+        // it comes from the browser: check it
+        if (!Array.isArray(keywords) || !keywords.every(k => typeof k === 'string')) {
+          throw new ExtensionError(400, 'The keywords must be a list of texts');
+        }
+        media.metadata.keywords = [...new Set(keywords.map(k => k.trim()).filter(k => k !== ''))];
+        await repository.save(media);
+      }
     }
   });
 

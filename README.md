@@ -27,10 +27,16 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `features/sample-route.ts` | Your own DB table and REST endpoint (`GET /sample`) |
 | `features/caption-prefix.ts` | Events: changes the caption of every photo while it is indexed |
 | `features/delete-button.ts` | A button on every photo with a popup form the app builds: deletes the photo from the DB (only from the DB) |
-| `features/edit-buttons.ts` | Buttons that edit the photo / video metadata with the app's built-in fields, on the photos and in the info panel of the full-size view |
+| `features/edit-buttons.ts` | Buttons that edit the photo / video metadata with the app's built-in fields, on the photos and in the info panel of the full-size view; and an 'Edit keywords' button right below the keywords of the info panel |
 | `features/great-photo-badge.ts` | A not clickable badge on photos with 4+ stars, on their tiles and in the top bar of the full-size view (also on a phone) |
 | `features/albums.ts` | An 'Add to album' button with its own popup, on the photos and at the top of the full-size view (in its menu on a phone): pick one of the albums, the last used one, or create a new one. Deleting the album on the Albums page removes its keyword from the photos again (an event). Read the note at the top on keeping the albums across reindexing and DB rebuilds |
 | `client/album-picker.ts` | That popup: a client element (a plain class, no framework) that runs in the browser (built with its own `client/tsconfig.json`) |
+| `features/folder-stats.ts` | A section: your own element right above the photos of the start page, a folder or a search: a card with a few numbers about them (photos, videos, dates, rating, camera, size) and their most common keywords, which search on a click |
+| `client/folder-stats.ts` | That section's element: it draws the numbers from the media the page already has, in `onChange`: right after `onInit`, and again when another folder opens |
+| `features/color-palette.ts` | A section in the info panel of the full-size view, right after the file details, only for photos |
+| `client/color-palette.ts` | That section's element: it reads the main colours of the photo from its thumbnail in a canvas (in the browser), shows them, and copies a colour's code on a click. `onChange` reads them for every photo; the app waits for one to finish before the next |
+| `features/taken.ts` | A section in the full-size view, under the caption at the bottom left |
+| `client/taken.ts` | That section's element: one line, e.g. "Taken 11 years ago, on a Saturday morning", from the date of the photo or video. `onChange` updates it on next and previous |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
 
 The buttons on the photos:

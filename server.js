@@ -1,7 +1,7 @@
 "use strict";
 // The entry point of the extension: the app calls init() when it starts (or reloads the extensions) and cleanUp() before it unloads them.
 // Each feature lives in its own file in features/, so you can read (or copy) one without the others.
-// The configuration of the extension is in config.ts, the browser code of the album popup in client/.
+// The configuration of the extension is in config.ts, the browser code (the album popup, the sections) in client/.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.cleanUp = exports.init = void 0;
 const tslib_1 = require("tslib");
@@ -15,6 +15,9 @@ const delete_button_1 = require("./features/delete-button");
 const edit_buttons_1 = require("./features/edit-buttons");
 const great_photo_badge_1 = require("./features/great-photo-badge");
 const albums_1 = require("./features/albums");
+const folder_stats_1 = require("./features/folder-stats");
+const color_palette_1 = require("./features/color-palette");
+const taken_1 = require("./features/taken");
 const sample_messenger_1 = require("./features/sample-messenger");
 const init = async (extension) => {
     extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
@@ -28,6 +31,10 @@ const init = async (extension) => {
     (0, edit_buttons_1.addEditButtons)(extension); // buttons with the built-in metadata fields: edit photo / video metadata
     (0, great_photo_badge_1.addGreatPhotoBadge)(extension); // not clickable badge on photos with 4+ stars
     (0, albums_1.addAlbums)(extension); // button with its own popup (a custom element): adds the photo to an album
+    // Your own elements in fixed places of the app
+    (0, folder_stats_1.addFolderStats)(extension); // a section above the photos: a few numbers about the photos of the folder
+    (0, color_palette_1.addColorPalette)(extension); // a section in the lightbox's info panel: the main colours of the photo
+    (0, taken_1.addTaken)(extension); // a section in the lightbox, under the caption: how long ago the photo was taken
     (0, sample_messenger_1.addSampleMessenger)(extension); // a messenger for the Top Pick job
 };
 exports.init = init;
