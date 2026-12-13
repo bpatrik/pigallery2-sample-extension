@@ -21,6 +21,7 @@ import {addColorPalette} from './features/color-palette';
 import {addTaken} from './features/taken';
 import {addVideoPreview} from './features/video-preview';
 import {addLowQuality} from './features/low-quality';
+import {addYearInPixels} from './features/year-in-pixels';
 import {addSampleMessenger} from './features/sample-messenger';
 
 
@@ -45,6 +46,9 @@ export const init = async (extension: IExtensionObject<TestConfig>): Promise<voi
   addTaken(extension);              // a section in the lightbox, under the caption: how long ago the photo was taken
   addVideoPreview(extension);       // a section on the tiles of the grid: a video plays on its tile while the mouse is over it
   addLowQuality(extension);         // a section in the place of the thumbnail: photos with 0-1 stars (or none) show in gray with a 'Low quality' banner
+
+  // Your own page in the app
+  addYearInPixels(extension);       // a page with a tab in the navbar: a year as a grid of days, the more photos the stronger the colour
 
   addSampleMessenger(extension);    // a messenger for the Top Pick job
 };

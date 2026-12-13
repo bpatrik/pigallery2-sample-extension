@@ -20,6 +20,7 @@ const color_palette_1 = require("./features/color-palette");
 const taken_1 = require("./features/taken");
 const video_preview_1 = require("./features/video-preview");
 const low_quality_1 = require("./features/low-quality");
+const year_in_pixels_1 = require("./features/year-in-pixels");
 const sample_messenger_1 = require("./features/sample-messenger");
 const init = async (extension) => {
     extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
@@ -39,6 +40,8 @@ const init = async (extension) => {
     (0, taken_1.addTaken)(extension); // a section in the lightbox, under the caption: how long ago the photo was taken
     (0, video_preview_1.addVideoPreview)(extension); // a section on the tiles of the grid: a video plays on its tile while the mouse is over it
     (0, low_quality_1.addLowQuality)(extension); // a section in the place of the thumbnail: photos with 0-1 stars (or none) show in gray with a 'Low quality' banner
+    // Your own page in the app
+    (0, year_in_pixels_1.addYearInPixels)(extension); // a page with a tab in the navbar: a year as a grid of days, the more photos the stronger the colour
     (0, sample_messenger_1.addSampleMessenger)(extension); // a messenger for the Top Pick job
 };
 exports.init = init;

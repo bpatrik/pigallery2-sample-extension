@@ -41,6 +41,8 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `client/video-preview.ts` | That section's element: a layer over the whole tile that the app creates when the mouse enters the tile and removes when it leaves. It starts the video after a short delay (a mouse passing by loads nothing) and stops the timer and the download in `onDestroy`. A click goes through it and opens the video |
 | `features/low-quality.ts` | A section in the place of the media: on the tiles of the grid, photos with 0 or 1 star (or no rating) show in gray with a 'Low quality' banner, all the time. The app doesn't load its own thumbnail for them |
 | `client/low-quality.ts` | That section's element: it fills the tile with the photo's thumbnail in gray and puts the banner over it. For a photo with 2+ stars it gives up right away, and the app shows the tile as usual (`when.metadata` can't count a missing rating as 0). If the thumbnail can't be loaded, it gives up (`environment.giveUp()`) and the app shows the tile as usual |
+| `features/year-in-pixels.ts` | Your own page, with a tab in the navbar: a year as a grid of squares, one per day, the more photos the stronger the colour. Its route only sends the number of photos of each day, only those the user may see, and remembers them until something in the gallery changes |
+| `client/year-in-pixels.ts` | That page's element: the year is in the url (`?year=2024`), so a reload and the back button work. A click on a day opens its photos in the gallery (a search), 'Surprise me' opens a random day. On a phone the grid turns: a column per month |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
 
 The buttons on the photos:
