@@ -1,1 +1,3 @@
 node_modules
+# the photo colours of features/color-search.ts
+/data

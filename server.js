@@ -21,7 +21,10 @@ const taken_1 = require("./features/taken");
 const video_preview_1 = require("./features/video-preview");
 const low_quality_1 = require("./features/low-quality");
 const year_in_pixels_1 = require("./features/year-in-pixels");
+const color_search_1 = require("./features/color-search");
 const sample_messenger_1 = require("./features/sample-messenger");
+/** Stops the background work of the colour search, see cleanUp. */
+let stopColorSearch;
 const init = async (extension) => {
     extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
     // Using a package of the extension (listed in its package.json)
@@ -42,14 +45,18 @@ const init = async (extension) => {
     (0, low_quality_1.addLowQuality)(extension); // a section in the place of the thumbnail: photos with 0-1 stars (or none) show in gray with a 'Low quality' banner
     // Your own page in the app
     (0, year_in_pixels_1.addYearInPixels)(extension); // a page with a tab in the navbar: a year as a grid of days, the more photos the stronger the colour
+    // Work in the background, and a smarter search
+    stopColorSearch = (0, color_search_1.addColorSearch)(extension); // events and a job: searching for a colour, e.g. 'red', also finds the photos that look red
     (0, sample_messenger_1.addSampleMessenger)(extension); // a messenger for the Top Pick job
 };
 exports.init = init;
 const cleanUp = async (extension) => {
     extension.Logger.debug('Cleaning up');
     /*
-    * No need to clean up changed through extension.db,  extension.RESTApi, extension.events, extension.ui or extension.messengers
+    * No need to clean up changed through extension.db,  extension.RESTApi, extension.events, extension.ui, extension.jobs or extension.messengers
     * */
+    // But what the extension started itself (e.g. a timer or a queue) has to be stopped here
+    await stopColorSearch?.();
 };
 exports.cleanUp = cleanUp;
 //# sourceMappingURL=server.js.map

@@ -43,7 +43,12 @@ Start with `server.ts`: it lists every feature in a few lines. Each feature is i
 | `client/low-quality.ts` | That section's element: it fills the tile with the photo's thumbnail in gray and puts the banner over it. For a photo with 2+ stars it gives up right away, and the app shows the tile as usual (`when.metadata` can't count a missing rating as 0). If the thumbnail can't be loaded, it gives up (`environment.giveUp()`) and the app shows the tile as usual |
 | `features/year-in-pixels.ts` | Your own page, with a tab in the navbar: a year as a grid of squares, one per day, the more photos the stronger the colour. Its route only sends the number of photos of each day, only those the user may see, and remembers them until something in the gallery changes |
 | `client/year-in-pixels.ts` | That page's element: the year is in the url (`?year=2024`), so a reload and the back button work. A click on a day opens its photos in the gallery (a search), 'Surprise me' opens a random day. On a phone the grid turns: a column per month |
+| `features/color-search.ts` | Work in the background, and adding photos to a search: searching for a colour (red, orange, yellow, green, blue, purple, pink, black or white) also finds the photos and videos that look like it, the best match first. It reads the colours from the app's thumbnails: of new photos after their folder is indexed (an event), of the older ones with its own job. The colours are in a file in the `data` folder of the extension. An AI search would work the same way |
 | `features/sample-messenger.ts` | A messenger for the Top Pick job (it only logs the photos) |
+
+To try the colour search on photos that are already indexed, start the job *Sample: photo colours* once in the settings, under *Jobs*. Then search for e.g. `blue`.
+
+If you update the extension by hand, copy the new files over the old ones, don't replace the folder: the `data` folder has the colours of your photos.
 
 The buttons on the photos:
 

@@ -22,8 +22,11 @@ import {addTaken} from './features/taken';
 import {addVideoPreview} from './features/video-preview';
 import {addLowQuality} from './features/low-quality';
 import {addYearInPixels} from './features/year-in-pixels';
+import {addColorSearch} from './features/color-search';
 import {addSampleMessenger} from './features/sample-messenger';
 
+/** Stops the background work of the colour search, see cleanUp. */
+let stopColorSearch: (() => Promise<void>) | undefined;
 
 export const init = async (extension: IExtensionObject<TestConfig>): Promise<void> => {
   extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
@@ -50,12 +53,17 @@ export const init = async (extension: IExtensionObject<TestConfig>): Promise<voi
   // Your own page in the app
   addYearInPixels(extension);       // a page with a tab in the navbar: a year as a grid of days, the more photos the stronger the colour
 
+  // Work in the background, and a smarter search
+  stopColorSearch = addColorSearch(extension); // events and a job: searching for a colour, e.g. 'red', also finds the photos that look red
+
   addSampleMessenger(extension);    // a messenger for the Top Pick job
 };
 
 export const cleanUp = async (extension: IExtensionObject<TestConfig>): Promise<void> => {
   extension.Logger.debug('Cleaning up');
   /*
-  * No need to clean up changed through extension.db,  extension.RESTApi, extension.events, extension.ui or extension.messengers
+  * No need to clean up changed through extension.db,  extension.RESTApi, extension.events, extension.ui, extension.jobs or extension.messengers
   * */
+  // But what the extension started itself (e.g. a timer or a queue) has to be stopped here
+  await stopColorSearch?.();
 };
