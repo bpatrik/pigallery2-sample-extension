@@ -4,6 +4,10 @@ Pigallery 2 extension example
 
 Fork this project to build your own extension.
 
+**Still on PiGallery2 3.x?** This version needs PiGallery2 4.0 or newer. Use the [`3.x` branch](https://github.com/bpatrik/pigallery2-sample-extension/tree/3.x) instead:
+download its [zip](https://github.com/bpatrik/pigallery2-sample-extension/archive/refs/heads/3.x.zip), replace the content of `extensions/pigallery2-sample-extension` with it, and restart the app.
+If PiGallery2 3.x doesn't start after you installed a newer version of this extension, delete that folder.
+
 
 Usage:
 

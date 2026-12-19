@@ -29,6 +29,12 @@ import {addSampleMessenger} from './features/sample-messenger';
 let stopColorSearch: (() => Promise<void>) | undefined;
 
 export const init = async (extension: IExtensionObject<TestConfig>): Promise<void> => {
+  // PiGallery2 3.x doesn't check "engines" of the package.json, and an error in init() would stop the whole app there
+  if (typeof extension.ui.addAction !== 'function') {
+    extension.Logger.error('This version needs PiGallery2 4.0 or newer. For 3.x, see https://github.com/bpatrik/pigallery2-sample-extension/tree/3.x');
+    return;
+  }
+
   extension.Logger.debug(`My extension is setting up. name: ${extension.extensionName}, id: ${extension.extensionId}`);
   // Using a package of the extension (listed in its package.json)
   extension.Logger.silly('lodash prod package works: ', _.defaults({'a': 1}, {'a': 3, 'b': 2}));
